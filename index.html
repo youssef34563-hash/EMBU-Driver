@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EMBU Loading</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0f1115;
+    font-family:Poppins;
+    overflow:hidden;
+}
+
+.glow1,.glow2{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(80px);
+}
+
+.glow1{
+    width:300px;height:300px;
+    background:#ff3b30;
+    top:-100px;left:-100px;
+}
+
+.glow2{
+    width:300px;height:300px;
+    background:#b71c1c;
+    bottom:-100px;right:-100px;
+}
+
+.loader{
+    width:160px;height:160px;
+    border-radius:50%;
+    border:4px solid rgba(255,59,48,0.2);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    animation:spin 2s linear infinite;
+}
+
+.loader::before{
+    content:"";
+    position:absolute;
+    width:160px;height:160px;
+    border-radius:50%;
+    border-top:4px solid #ff3b30;
+    animation:spin2 1s linear infinite;
+}
+
+.ambulance{
+    font-size:60px;
+}
+
+@keyframes spin{100%{transform:rotate(360deg)}}
+@keyframes spin2{100%{transform:rotate(-360deg)}}
+
+h2{
+    position:absolute;
+    bottom:80px;
+    color:white;
+    opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow1"></div>
+<div class="glow2"></div>
+
+<div class="loader">
+    <div class="ambulance">🚑</div>
+</div>
+
+<h2>EMBU is starting...</h2>
+
+<script>
+setTimeout(()=>{
+    window.location.href = "driver-login.html";
+},3000);
+</script>
+
+</body>
+</html>
